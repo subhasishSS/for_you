@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For my Rani saheba </title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #ffd6e8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease-in-out;
+        position: relative;
+        z-index: 10;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        background-color: #ff69b4;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff1493;
+    }
+
+    /* Typing animation */
+    .typing {
+        font-size: 26px;
+        font-weight: bold;
+        color: #ff1493;
+        border-right: 3px solid #ff1493;
+        width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        animation: typing 3s steps(20, end) forwards, blink 0.7s infinite;
+        margin-bottom: 20px;
+    }
+
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 220px }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent }
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Monkey animation */
+    .monkey {
+        font-size: 80px;
+        animation: shake 1s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(5deg); }
+        50% { transform: rotate(-5deg); }
+        75% { transform: rotate(5deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+    <div class="typing">For my Rani saheba</div>
+    <button onclick="start()">Click Here ❤️</button>
+</div>
+
+<script>
+
+    // Floating hearts generator
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 400);
+
+
+    function start() {
+        document.getElementById("content").innerHTML = `
+            <h2>Tiyasha, who always starts argument? 😌</h2>
+            <button onclick="me()">Me</button>
+            <button onclick="him()">Him</button>
+            <br>
+            <button onclick="home()">⬅ Back</button>
+        `;
+    }
+
+    function me() {
+        document.getElementById("content").innerHTML = `
+            <h2>Yaa, you are right 😄❤️</h2>
+            <button onclick="surprise()">Surprise 🎁</button>
+            <br>
+            <button onclick="start()">⬅ Back</button>
+        `;
+    }
+
+    function him() {
+        document.getElementById("content").innerHTML = `
+            <h2>Noo madam!! It's you. Appreciate me 😜❤️</h2>
+            <button onclick="surprise()">Surprise 🎁</button>
+            <br>
+            <button onclick="start()">⬅ Back</button>
+        `;
+    }
+
+    function surprise() {
+        document.getElementById("content").innerHTML = `
+            <div class="monkey">🙈</div>
+            <h2>Please don't block me rani saheba ❤️😂</h2>
+            <button onclick="start()">⬅ Back</button>
+        `;
+    }
+
+    function home() {
+        document.getElementById("content").innerHTML = `
+            <div class="typing">For my Rani saheba</div>
+            <button onclick="start()">Click Here ❤️</button>
+        `;
+    }
+
+</script>
+
+</body>
+</html>
